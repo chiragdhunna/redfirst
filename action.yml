@@ -1,0 +1,22 @@
+name: redfirst
+description: Run old and new code side by side and report regressions with failing tests
+inputs:
+  base:
+    description: Base revision
+    default: ${{ github.event.pull_request.base.sha }}
+  head:
+    description: Head revision
+    default: ${{ github.event.pull_request.head.sha }}
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        HEAD: ${{ inputs.head }}
+        REDFIRST_DESCRIPTION: ${{ github.event.pull_request.body }}
+      run: >-
+        uvx --from "$GITHUB_ACTION_PATH" redfirst check
+        --base "$BASE" --head "$HEAD"
+        --tests test_redfirst.py --summary "$GITHUB_STEP_SUMMARY"
