@@ -1,0 +1,318 @@
+{
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "summary": {
+  "redfirst": {
+   "bugs": 15,
+   "caught": 13,
+   "safe_changes": 15,
+   "false_alarms": 0
+  },
+  "qwen3:4b-instruct-2507-q4_K_M reading the diff": {
+   "bugs": 15,
+   "caught": 8,
+   "safe_changes": 15,
+   "false_alarms": 5
+  }
+ },
+ "cases": [
+  {
+   "case": "last-page",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.pages(1, 1): was 1, now 2"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "discount-edge",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.discount(500): was 50, now 0"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "empty-average",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.average([]): was 0.0, now ZeroDivisionError (division by zero)"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "sort-in-place",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.top([0, 1], 0): was [], now []"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "dedupe-order",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.unique(['x\\ny', '  padded  ']): was ['x\\ny', '  padded  '], now ['  padded  ', 'x\\ny']"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "name-split",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.initials(''): was '', now IndexError (string index out of range)",
+    "shop.initials('\\n'): was '', now '\\n'"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "falsy-zero",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.limit(0): was 0, now 20"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "negative-mod",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.wrap(-1, 3): was 2, now 1"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "missing-key",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.stock({}, ''): was 0, now KeyError ('')"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "endless-loop",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.steps(-1): was 0, now Timeout (no result within 5 s)"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "helper-constant",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.tax(7): was 1, now 0"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "strip-both",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.tag('ed  '): was 'ed', now 'ed  '"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "overlap",
+   "label": "bug",
+   "flagged": true,
+   "evidence": [
+    "shop.overlaps(0, 1, 1, 0): was False, now True"
+   ],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "rare-threshold",
+   "label": "bug",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "untyped",
+   "label": "bug",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {
+    "shop.join": "a parameter has no type annotation"
+   },
+   "model_flagged": false
+  },
+  {
+   "case": "loop-to-sum",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "early-return",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "comprehension",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "rename",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "counter",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "float-order",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "any-all",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "docstring",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "extract-helper",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "guard",
+   "label": "clean",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "new-rate",
+   "label": "declared",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "validate",
+   "label": "declared",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "rounding",
+   "label": "declared",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": false
+  },
+  {
+   "case": "mask",
+   "label": "declared",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  },
+  {
+   "case": "default-page",
+   "label": "declared",
+   "flagged": false,
+   "evidence": [],
+   "unproven": [],
+   "skipped": {},
+   "model_flagged": true
+  }
+ ]
+}
