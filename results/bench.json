@@ -9,7 +9,7 @@
   },
   "qwen3:4b-instruct-2507-q4_K_M reading the diff": {
    "bugs": 15,
-   "caught": 8,
+   "caught": 9,
    "safe_changes": 15,
    "false_alarms": 5
   }
@@ -53,7 +53,7 @@
    "label": "bug",
    "flagged": true,
    "evidence": [
-    "shop.top([0, 1], 0): was [], now []"
+    "shop.top([0, 1], 0): now changes its arguments to ([1, 0], 0)"
    ],
    "unproven": [],
    "skipped": {},
@@ -177,7 +177,7 @@
    "skipped": {
     "shop.join": "a parameter has no type annotation"
    },
-   "model_flagged": false
+   "model_flagged": true
   },
   {
    "case": "loop-to-sum",

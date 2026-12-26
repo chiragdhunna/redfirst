@@ -25,7 +25,7 @@ Reviewers now read more code that no teammate wrote. LinearB reports that AI-wri
 Thirty small pull requests, each reviewed as real git revisions: 15 with a bug, 15 safe refactors or declared changes.
 
 - redfirst caught **13 of 15** bugs with **0** false alarms.
-- A free 4B model reading the same diffs caught 8, with 5 false alarms. A larger model would do better.
+- A free 4B model reading the same diffs caught 9, with 5 false alarms. A larger model would do better.
 - **The two misses are instructive.** One bug appears only above 280,000, which the inputs never reached. The other function has no type hints, so redfirst reported it as *not checked* rather than approving it.
 
 I wrote these cases for this project. See [`cases.py`](src/redfirst/cases.py) and [`results/bench.json`](results/bench.json).
