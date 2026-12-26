@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "redfirst"
+version = "0.1.0"
+description = "Verifies AI-written pull requests by running the code and writing tests that fail"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Chirag Dhunna" }]
+keywords = ["code-review", "testing", "fuzzing", "ai-agents"]
+dependencies = ["pytest>=8.3,<10"]
+
+[project.scripts]
+redfirst = "redfirst.cli:main"
+
+[project.urls]
+Repository = "https://github.com/chiragdhunna/redfirst"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redfirst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+ignore = ["E501"]  # the formatter owns code width; embedded HTML and SVG run long
